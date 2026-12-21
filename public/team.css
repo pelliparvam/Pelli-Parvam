@@ -1,0 +1,27 @@
+.team-section{max-width:1120px}
+.story-space{text-align:center;scroll-margin-top:100px}
+.story-space>p:not(.eyebrow){max-width:690px;margin:20px auto;color:#647052;line-height:1.8}
+.story-space .cards{text-align:left}
+#story-form{text-align:left;background:#fff7e9;padding:clamp(25px,5vw,55px);max-width:800px;margin:45px auto}
+#story-form label{font-weight:500}
+#story-form textarea{min-height:200px;resize:vertical}
+#story-form input[type=file]{border:1px dashed #a8b389;padding:18px;margin-top:10px;max-width:100%;font-size:14px}
+.story-hint,#photo-status{color:#647052;font-size:13px;line-height:1.7}
+.story-photo-preview{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.story-photo-preview img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.contact-details{margin-top:30px}
+.contact-details p{margin:15px 0;line-height:1.5}
+.contact-details span{display:block;color:#718257;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+.contact-details a{border-bottom:1px solid #b8c39b;overflow-wrap:anywhere}
+.contact-details a:hover{color:var(--gold)}
+.team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px 38px}
+.team-card{text-align:center}
+.team-portrait{aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:center;padding:25px;background:linear-gradient(145deg,#b8c29d,#72845a);color:#fff8eb}
+.team-card:nth-child(even) .team-portrait{background:linear-gradient(145deg,#9fae83,#566a41)}
+.team-portrait span{font-size:12px;letter-spacing:.09em;text-transform:uppercase}
+.team-details{padding:25px 12px}
+.team-flower,.team-signoff span{color:#8a9a6a}
+.team-details h2{font-size:clamp(36px,4vw,48px);margin:12px 0}
+.team-role{font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:#65744d}
+.team-signoff{text-align:center;margin:75px 0 0;color:#687355;font:italic 21px 'Cormorant Garamond',serif}
+@media(max-width:600px){.team-grid{grid-template-columns:1fr;gap:35px}.team-portrait{aspect-ratio:4/4.5}.team-signoff{margin-top:40px}}

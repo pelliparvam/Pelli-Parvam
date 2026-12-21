@@ -1,0 +1,18 @@
+/* Cream and olive trial palette. Remove this stylesheet link to restore the original palette. */
+:root{--cream:#fcebd8;--brown:#354322;--gold:#536b30;--light:#fff7e9}
+header.scrolled{background:rgba(252,235,216,.97);color:#354322;box-shadow:0 1px 0 #c8c6a6}
+.brand{color:#354322}
+.hero{background:linear-gradient(0deg,rgba(30,40,20,.55),rgba(30,40,20,.28)),linear-gradient(125deg,#344321,#6f8248 58%,#475b2c)}
+.ornament,.quote-mark{color:#a6ae81}
+.photo,.film-image{background:linear-gradient(135deg,#a7ae80,#64764a)}
+.bridal{background:linear-gradient(130deg,#596c3c,#859367)}
+.haldi{background:linear-gradient(130deg,#b4b785,#758252)}
+.candid{background:linear-gradient(130deg,#899970,#536342)}
+.film-image{background:linear-gradient(135deg,#859569,#45572f)}
+.story{background-image:radial-gradient(#e6dcc6 1px,transparent 1px)}
+.cards article{background:#fff5e8}
+.films .button{color:#fff1d9}
+input,textarea{border-color:#a9ae86}
+footer{color:#f2e8d4}
+footer .brand{color:#fff4df}
+.copyright{border-color:#748359}

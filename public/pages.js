@@ -1,0 +1,83 @@
+const params = new URLSearchParams(location.search);
+const page = params.get('page') || 'portfolio';
+const contact = './pages.html?page=contact';
+const intro = (label,title,description) => `<section class="page-intro"><div class="rangoli" aria-hidden="true">❀</div><p class="eyebrow">${label}</p><h1>${title}</h1><p>${description}</p><div class="flourish" aria-hidden="true">✣ &nbsp; · &nbsp; ❖ &nbsp; · &nbsp; ✣</div></section>`;
+const closing = `<section class="page-closing"><p class="eyebrow">Begin your journey</p><h2>Let’s tell your story.</h2><p>We would love to hear about your celebration.</p><a class="button dark" href="${contact}">Check Availability</a></section>`;
+const photo = (label, cls='') => `<div class="gallery-placeholder ${cls}"><span>${label}<small>Photograph to be added</small></span></div>`;
+// Add future team members here; the grid adapts to additional cards.
+const teamMembers = [
+  { name: 'Ashok Chakravarthy', role: 'Candid Photographer / Videographer' },
+  { name: 'Mahesh babu', role: 'Editor & Candid Photographer' }
+];
+const teamCards = teamMembers.map(member => `<article class="team-card"><div class="team-portrait" aria-label="Portrait placeholder for ${member.name}"><span>Portrait coming soon</span></div><div class="team-details"><span class="team-flower" aria-hidden="true">✣</span><h2>${member.name}</h2><p class="team-role">${member.role}</p></div></article>`).join('');
+const serviceDetails = [
+  {name:'Candid Photography',telugu:'కాండిడ్ ఫోటోగ్రఫీ',description:'Natural, documentary-style photographs of the laughter, tears and glances that make your day yours.',items:['Pre-wedding & engagement shoots','Full-day wedding coverage','High-resolution edited gallery','Online delivery within 30 days']},
+  {name:'Traditional Photography',telugu:'సాంప్రదాయ ఫోటోగ్రఫీ',description:'Formally composed portraits and careful documentation of your ceremonies and family gatherings.',items:['Ritual & ceremony documentation','Family & group portraits','Bridal & groom portraits','Printed album included']},
+  {name:'Cinematic Films',telugu:'సినిమాటిక్ ఫిల్మ్స్',description:'Wedding films and highlights bringing together the movement and emotion of your celebration.',items:['Full-length wedding film (60–90 min)','Cinematic highlight reel (5–8 min)','Same-day edit teaser','Delivered in 4K resolution']},
+  {name:'Premium Albums',telugu:'ప్రీమియం ఆల్బమ్స్',description:'A thoughtfully designed collection of your photographs, made to be revisited and shared.',items:['Lay-flat archival print albums','Custom leather or linen cover','30–60 spreads, fully designed','Parent albums available']}
+];
+const packages = [
+  {name:'Mangalsutra',telugu:'మంగళసూత్రం',tag:'Beautifully essential',description:'For intimate weddings and single-day celebrations.',items:['1 photographer, 1 videographer','8 hours of coverage','400+ edited photographs','Highlight reel (3–5 min)','Online gallery delivery']},
+  {name:'Kalyanam',telugu:'కళ్యాణం',tag:'A multi-event celebration',description:'For celebrations across multiple events, with photography, film and an album.',items:['2 photographers, 2 videographers','2 days of full coverage','800+ edited photographs','Full cinematic film (60 min)','Highlight reel (5–8 min)','1 premium lay-flat album']},
+  {name:'Pelli Vaibhavam',telugu:'పెళ్లి వైభవం',tag:'The complete experience',description:'For larger celebrations spanning multiple events and days.',items:['3 photographers, 2 videographers','3–4 days of full coverage','1200+ edited photographs','Full cinematic film (90 min)','Same-day edit teaser','2 premium albums + 2 parent albums','Drone coverage (where permitted)']}
+];
+const listItems = items => '<ul>' + items.map(item => `<li>${item}</li>`).join('') + '</ul>';
+const serviceRows = serviceDetails.map(item => `<article class="detail-row"><div class="detail-copy"><p class="eyebrow">${item.telugu}</p><h3>${item.name}</h3><p>${item.description}</p>${listItems(item.items)}</div><div class="detail-visual" aria-label="${item.name} image placeholder"><span>${item.name}</span><small>Photograph to be added</small></div></article>`).join('');
+const packageCards = packages.map((item,index) => `<article class="package-card ${index === 1 ? 'featured' : ''}"><p class="eyebrow">${item.telugu}</p><h3>${item.name}</h3><p class="package-tag">${item.tag}</p><p>${item.description}</p>${listItems(item.items)}<a class="button package-quote" href="${contact}">Request a quote</a></article>`).join('');
+const content = {
+  team: intro('The people behind the stories','Meet Our Team','Two creative minds, one shared love for preserving meaningful moments.') + `<section class="page-section team-section"><div class="team-grid">${teamCards}</div><div class="team-signoff"><span aria-hidden="true">✣ &nbsp; · &nbsp; ❖ &nbsp; · &nbsp; ✣</span><p>Thoughtfully capturing the moments you hold close.</p></div></section>` + closing,
+  portfolio: intro('Moments to remember','Frames from the Heart','A collection of the traditions, emotions and people that make each celebration unique.') + `<section class="page-section"><div class="category-nav"><a href="#weddings">Weddings</a><a href="#haldi">Haldi</a><a href="#bridal">Bridal Portraits</a><a href="#candid">Candid</a></div><div class="portfolio-grid"><article id="weddings">${photo('Weddings','tall')}<h2>Weddings</h2><p>The rituals and moments at the heart of the day.</p></article><article id="haldi">${photo('Haldi')}<h2>Haldi</h2><p>Colour, laughter and the joy of coming together.</p></article><article id="bridal">${photo('Bridal Portraits')}<h2>Bridal Portraits</h2><p>Portraits celebrating every detail.</p></article><article id="candid">${photo('Candid','tall')}<h2>Candid</h2><p>The unscripted moments in between.</p></article></div></section>` + closing,
+  story: intro('Your journey, in your words','Your Story','A place for the story that brought you together and the memories you create along the way.') + `<section class="page-section split"><div><p class="eyebrow">మీ కథ · Your story</p><h2>Every beginning is worth remembering.</h2><p>Whether your story began with a chance meeting or with your families bringing you together, the moments that led you here are yours to treasure.</p><p>Write your story in your own words, and revisit it alongside photographs from your celebration.</p><a class="button dark" href="#story-preview">Write your story</a></div>${photo('Your story','story-photo')}</section><section class="page-section story-space" id="story-preview"><p class="eyebrow">A space for your memories</p><h2>Your story, in one place.</h2><p>This is a preview only. Stories and photos are not saved or uploaded yet; they will be lost when you leave or refresh the page.</p><form id="story-form"><label>Your names<input name="names" maxlength="200" placeholder="Your names"></label><label>Your story<textarea name="story" rows="10" maxlength="10000" placeholder="Tell your story in your own words"></textarea></label><label for="story-photos">Choose up to three photos</label><input id="story-photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple><p class="story-hint">JPEG, PNG or WebP. Photos are previewed on this device only.</p><p id="photo-status" role="status"></p><div class="story-photo-preview" id="story-photo-preview"></div><p class="story-hint">Saving and client accounts will be connected in a later step.</p></form></section>` + closing,
+  films: intro('Moving stories','Cinematic Stories','The voices, movement and emotions that bring a wedding day back to life.') + `<section class="page-section"><div class="film-grid"><article>${photo('Featured wedding film','film-placeholder')}<p class="eyebrow">Wedding film</p><h2>A story in motion</h2><p>Film and video links can be added here when they are ready.</p></article><article>${photo('Wedding highlights','film-placeholder')}<p class="eyebrow">Highlights</p><h2>The moments in between</h2><p>A place to share the highlights of your celebrations.</p></article></div></section>` + closing,
+  services: intro('Thoughtfully created','Services &amp; Packages','Photography, films and keepsakes for the moments you want to hold close.') + `
+    <section class="services-introduction page-section">
+      <div><p class="eyebrow">The art of remembering</p><h2>For every part of your celebration.</h2></div>
+      <div><p>From the rituals that bring everyone together to the quiet moments you might otherwise miss, each celebration deserves a story that feels like yours.</p><a class="text-link" href="#offerings">Explore what we create</a></div>
+    </section>
+    <section class="services-offerings" id="offerings"><div class="services-heading"><p class="eyebrow">What we create · మన కథలు</p><h2>Memories in every form.</h2><p>Explore the ways your day can be remembered.</p></div>
+      <div class="offering-grid">
+        <article class="offering"><span class="offering-symbol" aria-hidden="true">✧</span><p class="eyebrow">The moments between</p><h3>Candid Photography</h3><p>From spontaneous laughter to meaningful glances, candid photography celebrates the moments that unfold naturally throughout your day.</p><p class="offering-detail">Rituals · Family · Unscripted moments</p></article>
+        <article class="offering"><span class="offering-symbol" aria-hidden="true">❀</span><p class="eyebrow">Your story in motion</p><h3>Cinematic Films</h3><p>Relive the movement, voices and atmosphere of your celebration through a wedding film shaped around your story.</p><p class="offering-detail">Celebrations · Emotions · Highlights</p></article>
+        <article class="offering"><span class="offering-symbol" aria-hidden="true">✣</span><p class="eyebrow">Made to be treasured</p><h3>Premium Albums</h3><p>Bring your favourite photographs together in an album you can revisit and share with the people closest to you.</p><p class="offering-detail">Photographs · Details · Keepsakes</p></article>
+      </div>
+    </section>
+    <section class="service-details page-section"><div class="services-heading"><p class="eyebrow">The details</p><h2>Our Services</h2><p>Service details below are a draft and should be confirmed before booking.</p></div>${serviceRows}</section>
+    <section class="packages-section" id="packages"><div class="services-heading"><p class="eyebrow">Made for your celebration</p><h2>Our Packages</h2><p>These are starting points for your celebration. Package inclusions and prices are subject to confirmation.</p></div><div class="package-grid">${packageCards}</div><p class="package-disclaimer">Draft details for review · Please confirm availability, inclusions and pricing when enquiring.</p></section>
+    <section class="services-journey page-section"><div class="services-heading"><p class="eyebrow">The journey together</p><h2>From hello to the big day.</h2><p>A simple place to begin planning your coverage.</p></div><div class="journey-grid"><article><span>01</span><h3>Share your plans</h3><p>Tell us your date, location and the events you would like covered.</p></article><article><span>02</span><h3>Talk through the details</h3><p>Discuss your priorities, the services you need and the possibilities for your celebration.</p></article><article><span>03</span><h3>Make it yours</h3><p>Agree on the coverage and package details that suit your plans.</p></article></div></section>
+    <section class="services-faq page-section"><div><p class="eyebrow">A little more information</p><h2>Questions to start with.</h2><p>Every celebration is unique. We can discuss the details together.</p></div><div class="faq-list"><details><summary>Can I enquire about multiple events?</summary><p>Yes. Include the dates, locations and events in your enquiry so we can discuss the coverage you have in mind.</p></details><details><summary>Can I ask about photography and films together?</summary><p>Yes. Let us know which services interest you and we can talk through the options and availability.</p></details><details><summary>Where can I find package prices?</summary><p>Pricing and inclusions are still being finalised. Please enquire to discuss your plans.</p></details></div></section>` + closing,
+  contact: intro('Begin your journey','Let’s Tell Your Story','Share a little about your celebration and what you are dreaming of.') + `<section class="page-section contact-layout"><div><p class="eyebrow">We would love to hear from you</p><h2>Your story starts here.</h2><p>Tell us about your date, location and plans, or reach out to us directly.</p><div class="contact-details"><p><span>Phone</span><a href="tel:+918328171626">+91 83281 71626</a></p><p><span>Email</span><a href="mailto:pelliparvam@gmail.com">pelliparvam@gmail.com</a></p><p><span>Instagram</span><a href="https://www.instagram.com/pelliparvam/" target="_blank" rel="noopener noreferrer">@pelliparvam</a></p></div><div class="flourish left" aria-hidden="true">✣ &nbsp; · &nbsp; ❖</div></div><form id="enquiry"><label>Your name <input name="name" required maxlength="200" autocomplete="name"></label><label>Email or phone <input name="contact" required maxlength="200"></label><label>Wedding date <input name="date" type="date"></label><label>Location <input name="location" maxlength="200"></label><label>Tell us about your celebration <textarea name="message" required maxlength="2000" rows="5"></textarea></label><button class="button dark" type="submit">Send Enquiry</button><p class="editor-note">Preview only: enquiries are not saved or delivered yet.</p><p id="status" role="status"></p></form></section>`
+};
+const selected = Object.hasOwn(content,page) ? page : 'portfolio';
+document.querySelector('#page-content').innerHTML = content[selected];
+document.title = ({portfolio:'Portfolio',story:'Our Story',team:'Our Team',films:'Films',services:'Services & Packages',contact:'Contact'})[selected] + ' | Pelli Parvam';
+document.querySelector('#year').textContent = new Date().getFullYear();
+document.querySelectorAll('#navigation, footer > div:nth-child(2)').forEach(container => {
+  const storyLink = container.querySelector('a[href="./pages.html?page=story"]');
+  const teamLink = document.createElement('a');
+  teamLink.href = './pages.html?page=team'; teamLink.textContent = 'Our Team';
+  storyLink.after(teamLink);
+});
+document.querySelectorAll('#navigation a').forEach(a => { if (a.getAttribute('href') === './pages.html?page=' + selected && !a.classList.contains('nav-cta')) a.setAttribute('aria-current','page'); });
+document.querySelectorAll('a[href="./pages.html?page=story"]').forEach(link => { link.textContent = 'Your Story'; });
+if(selected==='story') document.title='Your Story | Pelli Parvam';
+const menu = document.querySelector('.menu'), navigation = document.querySelector('#navigation');
+menu.addEventListener('click',()=>{const open=navigation.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+const form=document.querySelector('#enquiry');
+const photoInput=document.querySelector('#story-photos');
+if(photoInput){
+  document.querySelector('#story-form').addEventListener('submit',event=>event.preventDefault());
+  const preview=document.querySelector('#story-photo-preview');
+  const status=document.querySelector('#photo-status');
+  let urls=[];
+  const clear=()=>{urls.forEach(url=>URL.revokeObjectURL(url));urls=[];preview.replaceChildren();};
+  photoInput.addEventListener('change',()=>{
+    clear();
+    const files=Array.from(photoInput.files);
+    if(files.length>3){photoInput.value='';status.textContent='Please select no more than three photos.';return;}
+    if(files.some(file=>!['image/jpeg','image/png','image/webp'].includes(file.type))){photoInput.value='';status.textContent='Please choose JPEG, PNG or WebP images.';return;}
+    status.textContent=files.length ? files.length + (files.length===1?' photo selected.':' photos selected.') : '';
+    files.forEach((file,index)=>{const url=URL.createObjectURL(file);urls.push(url);const img=document.createElement('img');img.src=url;img.alt='Selected photo '+(index+1);preview.append(img);});
+  });
+  window.addEventListener('pagehide',clear);
+}
+if(form) form.addEventListener('submit', async event=>{event.preventDefault();const status=document.querySelector('#status');if(location.protocol==='file:'){status.textContent='Preview only: this enquiry was not sent or saved.';return;}try{const response=await fetch('/api/enquiry',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(form)))});if(!response.ok)throw Error();status.textContent='Preview successful. Your enquiry was not sent or saved.';}catch{status.textContent='Could not process the preview. No enquiry was sent.';}});

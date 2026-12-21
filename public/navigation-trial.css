@@ -1,0 +1,18 @@
+/* Reversible navigation experiment. Remove this stylesheet link to restore the previous header. */
+@media(min-width:1101px){
+  body header{height:108px;padding:0 5%;display:grid;grid-template-columns:minmax(160px,1fr) auto;gap:30px}
+  header nav{display:flex;align-items:center;justify-content:center;gap:clamp(14px,1.65vw,30px)}
+  header nav a:not(.nav-cta){font-size:12px;font-weight:500;letter-spacing:.035em;white-space:nowrap}
+  header nav .nav-cta{margin-left:clamp(8px,1.5vw,24px);padding:13px 19px;border:1px solid currentColor;border-radius:2px;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+  header.scrolled, .inner-page header{height:90px}
+}
+body:not(.inner-page) header:not(.scrolled) .brand{color:#fff7e9}
+body:not(.inner-page) header:not(.scrolled) .brand small,
+body:not(.inner-page) header:not(.scrolled) .logo-mark{color:#e2e9cc}
+header .brand{transition:color .25s ease}
+header .brand small{letter-spacing:.08em}
+@media(max-width:1100px){
+  header .menu{font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:10px 16px}
+  header nav{box-shadow:0 12px 20px rgba(43,55,30,.1)}
+  header nav a:not(.nav-cta){font-weight:500;letter-spacing:.03em}
+}

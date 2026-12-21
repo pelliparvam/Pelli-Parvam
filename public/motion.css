@@ -1,0 +1,29 @@
+/* Small, consistent motion shared across the homepage and inner pages. */
+.motion-reveal{opacity:0;transform:translateY(20px);transition:opacity .7s ease var(--reveal-delay,0ms),transform .7s cubic-bezier(.22,1,.36,1) var(--reveal-delay,0ms)}
+.motion-reveal.motion-visible{opacity:1;transform:translateY(0)}
+.button,.nav-cta,.menu{transition:transform .25s ease,background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease}
+.button:active,.nav-cta:active,.menu:active{transform:translateY(1px)}
+nav a:not(.nav-cta),footer a:not(.brand),.text-link,.category-nav a{transition:color .25s ease,border-color .25s ease}
+nav a:not(.nav-cta){position:relative}
+nav a:not(.nav-cta)::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s ease}
+nav a[aria-current=page]::after{transform:scaleX(1)}
+input,textarea{transition:border-color .25s ease,box-shadow .25s ease}
+input:focus,textarea:focus{outline:2px solid transparent;border-color:var(--gold);box-shadow:0 2px 0 var(--gold)}
+.scroll{animation:scroll-hint 2.2s ease-in-out infinite}
+@keyframes scroll-hint{0%,100%{transform:translateY(0)}50%{transform:translateY(7px)}}
+@media(hover:hover){
+  .button:hover,.nav-cta:hover,.menu:hover{transform:translateY(-3px);box-shadow:0 8px 18px rgba(43,55,30,.15)}
+  .button.dark:hover,.button.gold:hover{background:#3f5428;color:#fff}
+  .button.outline:hover,.nav-cta:hover{background:var(--gold);border-color:var(--gold);color:#fff}
+  nav a:not(.nav-cta):hover::after{transform:scaleX(1)}
+  .cards article,.gallery-placeholder,.team-portrait,.film-image{transition:transform .35s ease,box-shadow .35s ease,filter .35s ease}
+  .cards article:hover,.gallery-placeholder:hover,.team-card:hover .team-portrait,.film-image:hover{transform:translateY(-5px);box-shadow:0 14px 28px rgba(43,55,30,.12);filter:brightness(1.04)}
+  .category-nav a:hover,.text-link:hover{border-color:var(--brown)}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .motion-reveal,.motion-reveal.motion-visible{opacity:1;transform:none;transition:none}
+  .scroll{animation:none}
+  .button,.nav-cta,.menu,nav a:not(.nav-cta)::after,.cards article,.gallery-placeholder,.team-portrait,.film-image,input,textarea{transition:none}
+  .button:hover,.nav-cta:hover,.menu:hover,.cards article:hover,.gallery-placeholder:hover,.team-card:hover .team-portrait,.film-image:hover{transform:none}
+}
