@@ -1,0 +1,7 @@
+/* Reversible preview: remove this stylesheet link to return to the previous cream. */
+:root{--cream:#f9f6ef;--light:#fffdf8}
+header.scrolled,.inner-page header{background:rgba(249,246,239,.97)}
+.cards article,.contact-layout form,#story-form,.detail-row,.package-card,.offering{background:#fffdf8}
+.story{background-image:radial-gradient(#e7e6dc 1px,transparent 1px)}
+.services-offerings,.packages-section,.page-closing{background:#efefe4}
+@media(max-width:1280px){body header,body header.scrolled,.inner-page header,header nav{background:var(--cream)}}

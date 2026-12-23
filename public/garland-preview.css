@@ -1,0 +1,19 @@
+/* Cultural garland preview. Remove this stylesheet link to return to the previous hero. */
+.hero::before{
+  content:"";position:absolute;z-index:0;pointer-events:none;
+  top:92px;left:0;width:100%;height:clamp(54px,8vw,112px);
+  background:url('./garland-preview.svg') center top / 100% 100% no-repeat;
+  opacity:.68;
+}
+@media(max-width:1280px){.hero::before{top:76px;height:clamp(38px,8vw,76px);opacity:.58}}
+@media(max-width:600px){.hero::before{height:46px;opacity:.5}}
+.hero::after{
+  content:"";position:absolute;z-index:0;pointer-events:none;
+  left:clamp(10px,3vw,60px);bottom:clamp(20px,5vh,55px);
+  width:clamp(155px,19vw,290px);height:clamp(190px,24vw,365px);
+  background:url('./images/brand/arundhati-illustration.png') left bottom / contain no-repeat;
+  opacity:.32;
+}
+@media(max-width:900px){.hero::after{width:150px;height:190px;left:12px;bottom:25px;opacity:.22}}
+@media(max-width:600px){.hero::after{width:105px;height:135px;left:5px;bottom:25px;opacity:.18}}
+

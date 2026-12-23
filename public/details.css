@@ -1,0 +1,28 @@
+/* Subtle ornamental details; all preview controls remain non-interactive until films exist. */
+.enquiry-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.enquiry-privacy{font-size:13px}
+.enquiry-privacy a{text-decoration:underline;text-underline-offset:3px}
+.story::before,.services.wrap::before,.page-closing::before{
+  content:"✧  ·  ❀  ·  ✧";display:block;text-align:center;color:#899a69;
+  font-size:15px;letter-spacing:.16em;margin:0 auto 50px;
+  width:min(100%,24rem);
+  background:linear-gradient(#b8c3a1,#b8c3a1) left center/28% 1px no-repeat,linear-gradient(#b8c3a1,#b8c3a1) right center/28% 1px no-repeat;
+}
+.film-image,.film-placeholder{position:relative}
+.film-image::after,.film-placeholder::after{
+  content:"";position:absolute;top:50%;left:50%;width:64px;height:64px;transform:translate(-50%,-50%);
+  border:1px solid rgba(255,250,235,.8);border-radius:50%;
+  opacity:.8;pointer-events:none;
+}
+.film-image::before,.film-placeholder::before{
+  content:"";position:absolute;top:50%;left:50%;transform:translate(-35%,-50%);z-index:1;
+  width:0;height:0;border-top:8px solid transparent;border-bottom:8px solid transparent;border-left:12px solid #fffaf0;pointer-events:none;
+}
+.film-image span,.film-placeholder span{position:relative;margin-top:90px;text-align:center}
+@media(hover:hover){.film-image::after,.film-placeholder::after{transition:transform .3s ease,background-color .3s ease}.film-image:hover::after,.film-placeholder:hover::after{transform:translate(-50%,-50%) scale(1.08);background-color:rgba(255,250,235,.1)}}
+.page-intro .rangoli{animation:ornament-arrive .55s ease-out both}
+@keyframes ornament-arrive{from{transform:translateX(-50%) scale(.96)}to{transform:translateX(-50%) scale(1)}}
+#status:not(:empty){padding:16px 18px;border-left:2px solid #829365;background:#f3f1df;color:#354322}
+#status:not(:empty)::before{content:"✿";display:inline-block;margin-right:10px;color:#718257;animation:flower-arrive .4s ease-out}
+@keyframes flower-arrive{from{transform:rotate(-25deg) scale(.8)}to{transform:rotate(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){.page-intro .rangoli,#status:not(:empty)::before{animation:none}.film-image::after,.film-placeholder::after{transition:none}}

@@ -1,0 +1,7 @@
+.hero{overflow:hidden}
+.gypsophila-layer{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.hero-inner,.hero .scroll{position:relative;z-index:1}
+.hero .scroll{position:absolute}
+.gypsophila-flower{position:absolute;left:var(--x);top:-5%;width:var(--size);height:var(--size);opacity:.8;background:radial-gradient(circle at 50% 50%,#e4d9aa 0 10%,transparent 12%),radial-gradient(ellipse at 50% 27%,#fffaf0 0 17%,transparent 19%),radial-gradient(ellipse at 73% 43%,#fffaf0 0 17%,transparent 19%),radial-gradient(ellipse at 64% 70%,#fffaf0 0 17%,transparent 19%),radial-gradient(ellipse at 36% 70%,#fffaf0 0 17%,transparent 19%),radial-gradient(ellipse at 27% 43%,#fffaf0 0 17%,transparent 19%);animation:gypsophila-fall var(--duration) linear var(--delay) infinite}
+@keyframes gypsophila-fall{0%{transform:translate3d(0,-5vh,0) rotate(0deg);opacity:0}8%{opacity:.8}50%{transform:translate3d(var(--drift),50vh,0) rotate(150deg)}92%{opacity:.8}100%{transform:translate3d(0,110vh,0) rotate(310deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.gypsophila-layer{display:none}}

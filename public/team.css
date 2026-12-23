@@ -1,4 +1,34 @@
 .team-section{max-width:1120px}
+.page-intro>p.story-feature-badge{display:inline-flex;align-items:center;justify-content:center;gap:12px;margin:2px auto 22px;padding:9px 18px;border:1px solid #c5cfad;border-radius:999px;background:#f1f3e8;color:#536b30;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;line-height:1.5}
+.story-feature-dot{color:#a0ac7b;font-size:10px}
+@media(max-width:500px){.page-intro .story-feature-badge{font-size:10px;gap:8px;padding:8px 13px;letter-spacing:.08em}}
+html[lang="en"] .detail-copy>.eyebrow,html[lang="en"] .package-card>.eyebrow{display:none}
+.story-coming-label{display:inline-block;color:#536b30;border:1px solid #a5b38b;border-radius:999px;padding:7px 16px;font-size:12px;letter-spacing:.09em;text-transform:uppercase}
+.story-coming-intro p:not(.story-coming-label){color:#5f6e50}
+.story-coming-intro .text-link{margin-top:18px}
+.story-coming-art{min-height:480px;background:#e9ecdb;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#72865a;text-align:center}
+.story-coming-art span{font-size:88px;line-height:1;opacity:.65}
+.story-coming-art p{font-size:30px;margin:20px 0 0}
+.story-coming-art small{font-size:11px;letter-spacing:.2em}
+.story-coming-section{background:#e9e9d4;padding:90px 7%}
+.story-coming-inner{max-width:1250px;text-align:center;margin:auto}
+.story-coming-lead{max-width:650px;margin:20px auto;color:#5f6e50}
+.story-coming-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;text-align:left;margin-top:55px}
+.story-coming-cards article{background:#fffdf8;padding:32px}
+.story-coming-cards article>span{font-size:30px;color:#829365}
+.story-coming-cards h3{font-size:30px}
+.story-coming-cards p,.story-access p:not(.story-coming-label){color:#5f6e50;line-height:1.85}
+.story-access{text-align:center;padding-top:100px}
+.story-access>div{max-width:760px;margin:auto}
+.story-access .button{margin-top:20px}
+@media(max-width:700px){.story-coming-art{min-height:300px}.story-coming-cards{grid-template-columns:1fr;gap:14px}.story-coming-section{padding:70px 6%}.story-access{padding-top:75px}}
+.enquiry-trap{position:absolute!important;left:-10000px!important;width:1px!important;height:1px!important;overflow:hidden!important}
+.enquiry-privacy{font-size:13px}
+.enquiry-privacy a{text-decoration:underline;text-underline-offset:3px}
+.privacy-copy{max-width:850px}
+.privacy-copy h2{font-size:clamp(30px,4vw,42px);margin:45px 0 15px}
+.privacy-copy p{line-height:1.85;color:#5f6e50}
+.privacy-copy a{text-decoration:underline;text-underline-offset:3px;overflow-wrap:anywhere}
 .story-space{text-align:center;scroll-margin-top:100px}
 .story-space>p:not(.eyebrow){max-width:690px;margin:20px auto;color:#647052;line-height:1.8}
 .story-space .cards{text-align:left}
@@ -16,9 +46,10 @@
 .contact-details a:hover{color:var(--gold)}
 .team-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:60px 38px}
 .team-card{text-align:center}
-.team-portrait{aspect-ratio:4/5;display:flex;align-items:flex-end;justify-content:center;padding:25px;background:linear-gradient(145deg,#b8c29d,#72845a);color:#fff8eb}
+.team-portrait{aspect-ratio:4/5;position:relative;display:flex;align-items:flex-end;justify-content:center;padding:25px;background:linear-gradient(145deg,#b8c29d,#72845a);color:#fff8eb;overflow:hidden}
+.team-portrait img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .team-card:nth-child(even) .team-portrait{background:linear-gradient(145deg,#9fae83,#566a41)}
-.team-portrait span{font-size:12px;letter-spacing:.09em;text-transform:uppercase}
+.team-portrait span{position:relative;z-index:1;font-size:12px;letter-spacing:.09em;text-transform:uppercase;color:#354322;background:#ffffffd9;padding:8px 12px}
 .team-details{padding:25px 12px}
 .team-flower,.team-signoff span{color:#8a9a6a}
 .team-details h2{font-size:clamp(36px,4vw,48px);margin:12px 0}

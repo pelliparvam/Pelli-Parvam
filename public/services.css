@@ -8,6 +8,8 @@
 .detail-copy li,.package-card li{position:relative;padding-left:25px;margin:12px 0;font-size:14px}
 .detail-copy li::before,.package-card li::before{content:'✓';position:absolute;left:0;color:#829365}
 .detail-visual{background:#52683a;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#e1e9ce;text-align:center;padding:30px}
+.detail-visual.has-image{--image-frame:clamp(5px,.7vw,11px);position:relative;min-height:280px;aspect-ratio:1.4;padding:var(--image-frame);overflow:hidden;box-sizing:border-box}
+.detail-visual img{position:static;width:100%;height:100%;max-width:none;object-fit:cover;display:block}
 .detail-visual span{font:italic clamp(32px,4vw,50px) 'Cormorant Garamond',serif;opacity:.55}
 .detail-visual small{font-size:12px;opacity:.8}
 .detail-row:nth-of-type(odd) .detail-visual{order:-1;background:#dce3c8;color:#465b30}
